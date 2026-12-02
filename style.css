@@ -21,7 +21,6 @@ body {
     scroll-behavior: smooth;
 }
 
-/*шапка*/
 header {
     display: flex;
     justify-content: space-between;
@@ -64,7 +63,6 @@ header {
     text-shadow: 0 0 8px rgba(0, 255, 136, 0.6);
 }
 
-/* --- КРАСИВЫЙ ПЕРЕКЛЮЧАТЕЛЬ ТЕМ --- */
 .theme-switch {
     position: relative;
     display: inline-block;
@@ -115,7 +113,6 @@ header {
     opacity: 0.8;
 }
 
-/* --- СВЕТЛАЯ ТЕМА --- */
 .theme-switch input:checked + .slider {
     background-color: #87CEEB;
 }
@@ -134,7 +131,6 @@ header {
 }
 
 
-/* --- МЕНЮ-БУРГЕР --- */
 .burger {
     display: none;
     flex-direction: column;
@@ -154,7 +150,6 @@ header {
     transition: all 0.3s ease;
 }
 
-/*hero секция*/
 .hero {
     text-align: center;
     padding: 100px 20px;
@@ -243,7 +238,6 @@ section h2 {
     transform: translateY(0);
 }
 
-/*Навыки(Красивый бейдж)*/
 .skills ul {
     list-style: none;
     display: flex;
@@ -325,7 +319,6 @@ section h2 {
     color: #f1502f;
 }
 
-/*Проекты(Карточки)*/
 .project-card {
     margin-bottom: 20px;
     background-color: var(--card-bg);
@@ -402,7 +395,6 @@ section h2 {
     opacity: 1;
 }
 
-/*Контакты*/
 .contacts a {
     display: inline-block;
     margin-right: 15px;
@@ -425,7 +417,6 @@ section h2 {
     transform: translateY(-3px);
 }
 
-/* --- ФУТЕР --- */
 footer {
     background-color: var(--card-bg);
     margin-top: 40px;
@@ -547,7 +538,6 @@ footer::before {
     width: 12px;
     height: 20px;
     border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-    /* Свечение */
     box-shadow: 0 0 10px currentColor, inset 0 -3px 5px rgba(0,0,0,0.3);
     animation: blink 1.5s infinite alternate;
 }
@@ -625,7 +615,6 @@ footer::before {
     opacity: 0.8;;
 }
 
-/* --- СВЕТЛАЯ ТЕМА --- */
 body.light {
     --bg-color: #f4f4f9;
     --text-color: #1a1a1a;
@@ -671,7 +660,6 @@ body.light #birthday-banner {
     color: #ffffff;
 }
 
-/*Адаптив под телефон*/
 @media (max-width: 768px) {
     header {
         flex-direction: row;
@@ -759,7 +747,6 @@ body.light #birthday-banner {
 }
 
 
-/* --- ТРАЕКТОРИИ ПОЛЁТА КОДОВ --- */
 
 /* HTML */
 .html-skill:hover .c1 { transform: translate(-80%, -180%) scale(1) rotate(-10deg); }
