@@ -4,6 +4,8 @@
     --bg-color: #0b0b0b;
     --text-color: #e0e0e0;
     --card-bg: #161622;
+    --text-muted: #a0a0a0;
+    --code-bg: rgba(0, 0, 0, 0.8);
 }
 
 * {
@@ -15,6 +17,8 @@
 body {
     font-family: Arial, sans-serif;
     background-color: var(--bg-color);
+    background-image: var(--bg-gradient, none);
+    background-attachment: fixed;
     color: var(--text-color);
     line-height: 1.6;
     transition:  background 0.3s, color 0.3s;
@@ -26,10 +30,10 @@ header {
     justify-content: space-between;
     align-items: center;
     padding: 15px 40px;
-    background-color: rgba(11, 11, 16, 0.8);
+    background-color: var(--card-bg);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid var(--border-color, #ddd);
     position: sticky;
     top: 0;
     z-index: 100;
@@ -60,7 +64,7 @@ header {
 
 .menu a:hover {
     color: var(--primary);
-    text-shadow: 0 0 8px rgba(0, 255, 136, 0.6);
+    text-shadow: 0 0 8px var(--primary);
 }
 
 .theme-switch {
@@ -130,7 +134,6 @@ header {
     top: 6px;
 }
 
-
 .burger {
     display: none;
     flex-direction: column;
@@ -150,6 +153,18 @@ header {
     transition: all 0.3s ease;
 }
 
+.burger.active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.burger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.burger.active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
 .hero {
     text-align: center;
     padding: 100px 20px;
@@ -167,8 +182,8 @@ header {
 }
 
 @keyframes pulseGlow {
-    0% { box-shadow: 0 0 10px rgba(0, 255, 136, 0.2); }
-    100% { box-shadow: 0 0 30px rgba(0, 255, 136, 0.6), 0 0 40px rgba(123, 44, 191, 0.4); }
+    0% { box-shadow: 0 0 10px var(--primary); }
+    100% { box-shadow: 0 0 30px var(--primary); }
 }
 
 .hero h1 {
@@ -207,7 +222,6 @@ header {
     box-shadow: 0 6px 15px rgba(102, 126, 234, 0.4);
 }
 
-/*Общий контейнер и заголовок*/
 main {
     max-width: 900px;
     margin: 0 auto;
@@ -226,7 +240,6 @@ section h2 {
     position: relative;
 }
 
-/* Анимация при скролле */
 .reveal {
     opacity: 0;
     transform: translateY(50px);
@@ -237,6 +250,10 @@ section h2 {
     opacity: 1;
     transform: translateY(0);
 }
+
+.reveal-delay-1 { transition-delay: 0.2s;}
+.reveal-delay-2 { transition-delay: 0.4s;}
+.reveal-delay-3 { transition-delay: 0.6s;}
 
 .skills ul {
     list-style: none;
@@ -261,7 +278,7 @@ section h2 {
 
 .skill:hover {
     border-color: var(--primary);
-    box-shadow: 0 0 15px rgba(0, 255, 136, 0.4);
+    box-shadow: 0 0 15px var(--primary);
     transform: translateY(-2px);
 }
 
@@ -282,7 +299,7 @@ section h2 {
     transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     padding: 2px 8px;
     border-radius: 6px;
-    background: rgba(0, 0, 0, 0.8);
+    background: var(--code-bg, rgba(0, 0, 0, 0.8));
     border: 1px solid;
     white-space: nowrap;
     left: 50%;
@@ -344,8 +361,8 @@ section h2 {
 
 .project-card:hover {
     transform: translateY(-5px);
-    border-color: rgba(0, 255, 136, 0.3);
-    box-shadow: 0 10px 25px rgba(0, 255, 136, 0.15);
+    border-color: var(--primary);
+    box-shadow: 0 10px 25px var(--primary);
 }
 
 .project-card:hover::before {
@@ -366,7 +383,7 @@ section h2 {
 
 .project-link:hover {
     opacity: 1;
-    text-shadow: 0 0 8px rgba(0, 255, 136, 0.6);
+    text-shadow: 0 0 8px var(--primary);
     transform: translateX(5px);
 }
 
@@ -412,15 +429,15 @@ section h2 {
 
 .contacts a:hover {
     background-color: var(--primary);
-    color: #0b0b10;
-    box-shadow: 0 0 15px rgba(0, 255, 136, 0.5);
+    color: var(--bg-color);
+    box-shadow: 0 0 15px var(--primary);
     transform: translateY(-3px);
 }
 
 footer {
     background-color: var(--card-bg);
     margin-top: 40px;
-    border-top: 1px solid rgba(0, 255, 136, 0.2);
+    border-top: 1px solid var(--primary);
     position: relative;
     overflow: hidden;
 }
@@ -483,7 +500,7 @@ footer::before {
 
 .footer-top:hover {
     color: var(--primary);
-    text-shadow: 0 0 8px rgba(0, 255, 136, 0.6);
+    text-shadow: 0 0 8px var(--primary);
     transform: translateY(-3px);
 }
 
@@ -494,7 +511,7 @@ footer::before {
     width: 100%;
     height: 100%;
     pointer-events: none;
-    z-index: 10;
+    z-index: 9999;
 }
 
 .snowflake {
@@ -515,28 +532,27 @@ footer::before {
     top: 0;
     left: 0;
     width: 100%;
-    height: 40px;
-    display: flex;
-    justify-content: space-around;
-    align-items: flex-start;
-    z-index: 99999;
-    pointer-events: none;
+    height: 60px;
     margin: 0;
     padding: 0;
     list-style: none;
+    z-index: 99999;
+    pointer-events: none;
+    overflow: hidden;
 }
 
 #lightrope li {
     position: relative;
     margin: 0;
     padding: 0;
+    z-index: 2;
+    transition: transform 0.3s ease;
 }
 
 #lightrope li div {
     position: relative;
-    top: 5px;
-    width: 12px;
-    height: 20px;
+    width: 10px;
+    height: 16px;
     border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
     box-shadow: 0 0 10px currentColor, inset 0 -3px 5px rgba(0,0,0,0.3);
     animation: blink 1.5s infinite alternate;
@@ -545,26 +561,14 @@ footer::before {
 #lightrope li div::before {
     content: '';
     position: absolute;
-    top: -4px;
+    top: -5px;
     left: 50%;
     transform: translateX(-50%);
-    width: 4px;
-    height: 6px;
+    width: 3px;
+    height: 5px;
     background-color: #222;
     border-radius: 1px;
 }
-
-#lightrope::after {
-    content: '';
-    position: absolute;
-    top: 6px;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    background-color: #333;
-    z-index: -1;
-}
-
 
 @keyframes blink {
     0%, 100% {opacity: 1; transform: scale(1);}
@@ -615,31 +619,110 @@ footer::before {
     opacity: 0.8;;
 }
 
+.wishes-section {
+    padding: 80px 0;
+}
+
+.wish-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 600px;
+    margin: 0 auto 40px auto;
+}
+
+.wish-form input,
+.wish-form textarea {
+    width: 100%;
+    padding: 15px;
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    color: var(--text-color);
+    font-family: inherit;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.wish-form input:focus,
+.wish-form textarea:focus {
+    border-color: var(--primary);
+}
+
+.wish-form textarea {
+    min-width: 120px;
+    resize: vertical;
+}
+
+.wishes-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.wish-card {
+    background-color: var(--card-bg);
+    padding: 20px;
+    border-radius: 12px;
+    border-left: 3px solid var(--primary);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    position: relative;
+}
+
+.wish-card h4 {
+    color: var(--primary);
+    margin-bottom: 8px;
+    font-size: 18px;
+}
+
+.wish-card p {
+    font-size: 15px;
+    color: var(--text-color);
+    word-wrap: break-word;
+}
+
+.delete-wish {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: transparent;
+    border: none;
+    color: #ff4d4d;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    opacity: 0;
+    transition: all 0.3s ease;
+    display: none;
+}
+
+.delete-wish:hover {
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+body.admin-mode .logo img {
+    filter: drop-shadow(0 0 10px red);
+}
+
+body.admin-mode .delete-wish {
+    display: block;
+    opacity: 0.5;
+}
+
 body.light {
     --bg-color: #f4f4f9;
     --text-color: #1a1a1a;
     --card-bg: #ffffff;
     --primary: #00cc66;
+    --secondary: #7b2cbf;
+    --code-bg: rgba(197, 197, 197, 1.0);
+    --bg-gradient: none;
 }
 
 body.light header {
     background-color: rgba(244, 244, 249, 0.9);
-    border-bottom: 1px solid rgba(0, 204, 102, 0.3);
-}
-
-body.light .contacts a {
-    color: #00cc66;
-    border-color: #00cc66;
-}
-
-body.light .contacts a:hover {
-    background-color: #00cc66;
-    color: #ffffff;
-}
-
-body.light #btn-night {
-    color: #00cc66;
-    border-color: #00cc66;
 }
 
 body.light .hero-avatar {
@@ -658,6 +741,154 @@ body.light .hero p {
 
 body.light #birthday-banner {
     color: #ffffff;
+}
+
+body.theme-newyear {
+    --primary: #ffd700;
+    --secondary: #ff8c00;
+    --bg-gradient: radial-gradient(circle at 50% 0%, #0f1a2c 0%, var(--bg-color) 70%);
+}
+
+body.theme-newyear .hero {
+    background: radial-gradient(circle at 50% 50%, rgba(135, 206, 235, 0.15) 0%, transparent 60%);
+}
+
+body.theme-newyear .hero-avatar {
+    border-color: var(--primary);
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.4), 0 0 50px rgba(135, 206, 235, 0.3);
+}
+
+body.theme-newyear .btn {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #0b0b0b;
+}
+
+body.theme-halloween {
+    --bg-color: #050505;
+    --card-bg: #120a04;
+    --text-color: #e0e0e0;
+    --primary: #ff7300;
+    --secondary: #cc5500;
+    --text-muted: #b38f6b;
+    --bg-gradient: radial-gradient(circle at 50% 0%, #1c0a00 0%, var(--bg-color) 70%);
+}
+
+body.theme-halloween .hero {
+    background: radial-gradient(circle at 50% 50%, rgba(255, 115, 0, 0.15) 0%, transparent 60%);
+}
+
+body.theme-halloween .hero-avatar {
+    border-color: var(--primary);
+    box-shadow: 0 0 30px rgba(255, 115, 0, 0.6);
+}
+
+body.theme-halloween .btn {
+    background: linear-gradient(134deg, var(--primary), var(--secondary));
+    color: #000;
+    border-radius: 4px;
+    box-shadow: 0 0 15px rgba(255, 115, 0, 0.4);
+}
+
+body.theme-halloween .project-card {
+    border-radius: 4px;
+    border-color: rgba(255, 115, 0, 0.2);
+}
+
+body.theme-valentine {
+    --bg-color: #1a0b10;
+    --card-bg: #2d141b;
+    --text-color: #ffd1dc;
+    --primary: #ff3366;
+    --secondary: #cc0033;
+    --text-muted: #d18b9b;
+    --bg-gradient: radial-gradient(circle at  50% 0%, #3a0f1c 0%, var(--bg-color) 70%);
+}
+
+body.theme-valentine .hero {
+    background: radial-gradient(circle at 50% 50%, rgba(255, 51, 102, 0.15) 0%, transparent 60%);
+}
+
+body.theme-valentine .hero-avatar {
+    border-color: var(--primary);
+    box-shadow: 0 0 30px rgba(255, 51, 102, 0.6);
+    animation: valentinePulse 2s infinite alternate;
+}
+
+@keyframes valentinePulse {
+    0% { transform: scale(1); box-shadow: 0 0 20px rgba(255, 51, 102, 0.4); }
+    100% { transform: scale(1.05); box-shadow: 0 0 40px rgba(255, 51, 102, 0.8);}
+}
+
+body.light.theme-newyear {
+    --bg-color: #dcedfc;
+    --card-bg: #ffffff;
+    --text-color: #1a1a1a;
+    --primary: #d4af37;
+    --secondary: #ff8c00;
+    --bg-gradient: none;
+}
+
+body.light.theme-newyear header {
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+body.light.theme-newyear .hero {
+    background: none;
+}
+
+body.light.theme-newyear .hero-avatar {
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.3);
+}
+
+body.light.theme-newyear .btn {
+    color: #fff;
+}
+
+body.light.theme-valentine {
+    --bg-color: #ffe6eb;
+    --card-bg: #ffffff;
+    --text-color: #1a1a1a;
+    --primary: #ff3366;
+    --secondary: #cc0033;
+    --bg-gradient: none;
+}
+
+body.light.theme-valentine .hero {
+    background: none;
+}
+
+body.light.theme-valentine .hero-avatar {
+    animation: none;
+    box-shadow: 0 4px 15px rgba(255, 51, 102, 0.2);
+}
+
+body.light.theme-valentine .btn {
+    color: #fff;
+}
+
+body.light.theme-halloween {
+    --bg-color: #fff3e0;
+    --card-bg: #ffffff;
+    --text-color: #1a1a1a;
+    --primary: #e65100;
+    --secondary: #cc5500;
+    --bg-gradient: none;
+}
+
+body.light.theme-halloween .hero {
+    background: none;
+}
+
+body.light.theme-halloween .btn {
+    color: #fff;
+}
+
+body.light.theme-halloween .hero-avatar {
+    box-shadow: 0 4px 15px rgba(230, 81, 0 , 0.2);
+}
+
+body.light.theme-halloween .btn {
+    color: #fff;
 }
 
 @media (max-width: 768px) {
@@ -748,27 +979,22 @@ body.light #birthday-banner {
 
 
 
-/* HTML */
 .html-skill:hover .c1 { transform: translate(-80%, -180%) scale(1) rotate(-10deg); }
 .html-skill:hover .c2 { transform: translate(20%, -220%) scale(1) rotate(5deg); }
 .html-skill:hover .c3 { transform: translate(-40%, 120%) scale(1); }
 
-/* CSS */
 .css-skill:hover .c1 { transform: translate(-70%, -160%) scale(1) rotate(8deg); }
 .css-skill:hover .c2 { transform: translate(40%, -190%) scale(1) rotate(-5deg); }
 .css-skill:hover .c3 { transform: translate(-10%, 130%) scale(1); }
 
-/* JS */
 .js-skill:hover .c1 { transform: translate(-90%, -170%) scale(1) rotate(-15deg); }
 .js-skill:hover .c2 { transform: translate(10%, -210%) scale(1); }
 .js-skill:hover .c3 { transform: translate(-50%, 110%) scale(1) rotate(10deg); }
 
-/* JAVA */
 .java-skill:hover .c1 { transform: translate(-85%, -150%) scale(1); }
 .java-skill:hover .c2 { transform: translate(30%, -180%) scale(1) rotate(-8deg); }
 .java-skill:hover .c3 { transform: translate(-20%, 140%) scale(1) rotate(12deg); }
 
-/* GIT */
 .git-skill:hover .c1 { transform: translate(-60%, -190%) scale(1) rotate(-12deg); }
 .git-skill:hover .c2 { transform: translate(50%, -160%) scale(1) rotate(6deg); }
 .git-skill:hover .c3 { transform: translate(0%, 120%) scale(1); }
