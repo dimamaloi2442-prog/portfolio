@@ -7,6 +7,24 @@
     <link rel="icon" type="img/png"  href="img/avatar_full.png">
     <link rel="stylesheet" href="style.css">
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getDatabase, ref, push, onValue, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+        const firebaseConfig = {
+            apiKey: "AIzaSyBWRkme4p2VEQaZjODCLHbL8CIBD8ksGzw",
+            authDomain: "portfolio-wishes.firebaseapp.com",
+            databaseURL: "https://portfolio-wishes-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "portfolio-wishes",
+            storageBucket: "portfolio-wishes.firebasestorage.app",
+            messagingSenderId: "647478484608",
+            appId: "1:647478484608:web:a8e3475fa31a67731c9065",
+            measurementId: "G-0J34Y0BW2J"
+        };
+        
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+        window.firebaseDB = { database, ref, push, onValue, remove };
+    </script>
 </head>
 <body>
 
@@ -28,6 +46,7 @@
             <a href="#skills">Навыки</a>
             <a href="#project">Проекты</a>
             <a href="#contacts">Контакты</a>
+            <a href="#wishes">Пожелания</a>
         </div>
 
         <label class="theme-switch">
@@ -56,7 +75,7 @@
         <section class="about reveal" id="about">
             <h2>Обо мне</h2>
 
-            <p>Мне 17. Учусь в колледже. Увлекаюсь веб-разработкой, Java и Minecraft.</p>
+            <p>Мне 18. Учусь в колледже. Увлекаюсь веб-разработкой, Java и Minecraft.</p>
         </section>
 
         <section class="skills reveal" id="skills">
@@ -110,9 +129,9 @@
             </ul>
         </section>
 
-        <section class="project reveal" id="project">
+        <section class="project" id="project">
             <h2>Мои проекты</h2>
-            <div class="project-card">
+            <div class="project-card reveal reveal-delay-1">
                 <h3>Сайт-портфолио</h3>
 
                 <p>Мой личный сайт на HTML, CSS и JS.</p>
@@ -120,18 +139,18 @@
                 <a href="#" class="project-link">Вы здесь находитесь</a>
             </div>
 
-            <div class="project-card">
+            <div class="project-card reveal reveal-delay-2">
                 <h3>Namida</h3>
                 <p>Сайт для Minecraft-сервера. Фиолетово-белый дизайн, встроенная проверка баланса и интерактивные элементы.</p>
 
-                <a href="https://dimamaloi2442-prog.github.io/Namida/" class="project-link">Посмотреть сайт</a>
+                <a href="https://dimamaloi2442-prog.github.io/Namida/" class="project-link" target="_blank">Посмотреть сайт</a>
             </div>
 
-            <div class="project-card">
+            <div class="project-card reveal reveal-delay-3">
                 <h3>HorizWorld</h3>
                 <p>Мой первый учебный макет для сервера. Адаптивность, Flexbox и динамическое создание карточек.</p>
 
-                <a href="https://dimamaloi2442-prog.github.io/horizworld-layout/" class="project-link">Посмотреть сайт</a>
+                <a href="https://dimamaloi2442-prog.github.io/horizworld-layout/" class="project-link" target="_blank">Посмотреть сайт</a>
             </div>
         </section>
 
@@ -141,6 +160,20 @@
             <a href="https://github.com/dimamaloi2442-prog" target="_blank" rel="noopener noreferrer">GitHub</a>
             <a href="https://t.me/fullstack_way" target="_blank" rel="noopener noreferrer">Telegram</a>
             <a href="https://discord.com/users/1231602638634745919" target="_blank" rel="noopener noreferrer">Discord</a>
+        </section>
+
+        <section class="wishes-section reveal" id="wishes">
+            <h2>Оставь пожелание 💌</h2>
+
+            <div class="wish-form">
+                <input type="text" id="wish-name" placeholder="Твоё имя" required>
+                <textarea id="wish-text" placeholder="Напиши что-нибудь тёплое..." required></textarea>
+
+                <button id="send-wish-btn" class="btn">Отправить</button>
+            </div>
+            <div class="wishes-list" id="wishes-list">
+
+            </div>
         </section>
     </main>
 
